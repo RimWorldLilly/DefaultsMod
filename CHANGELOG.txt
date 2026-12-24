@@ -1,0 +1,7 @@
+v1.10.229
+- [수정] 독서 정책 생성 시 ThingDef.thingClass가 null인 항목을 안전하게 건너뛰도록 하고 ReadingPolicyDatabase 초기화를 지연
+- [수정] 정책 설정 worker가 생성되기 전에 독서 정책 안전 패치를 등록해 새 게임 및 설정 초기화의 NullReferenceException 방지
+- [개선] 메인 설정의 각 활성화 가능한 카테고리 타일에 사용 여부 체크박스 추가
+- [호환성] RimWorld 1.7 버전 폴더와 .NET 10 SDK 스타일 프로젝트 추가
+- [빌드] Build.bat 및 GitHub Actions 1.7 Release 빌드 구성
+- [문서] 베이스 저장소 규칙에 맞춘 README, AI_WORK_GUIDE, About 설명 갱신

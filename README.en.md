@@ -1,0 +1,55 @@
+[AI work guide](AI_WORK_GUIDE.md) | [Common development rules](https://github.com/RimWorldLilly/RimWorldModBase/blob/master/README.MD)
+
+[한국어](README.ko.md) | [English](README.en.md)
+
+# 1trickPwnyta's Defaults
+
+Save reusable defaults for RimWorld colony setup and automatically apply them to relevant gameplay systems, including new colonies, pawns, workbenches, and zones.
+
+This repository maintains compatibility work based on the original [Defaults mod by 1trickPwnyta](https://github.com/1trickPwnyta/DefaultsMod). Original attribution and credits are retained.
+
+## Settings categories
+
+| Category | Function |
+|---|---|
+| Storyteller | Default storyteller, difficulty, and custom difficulty values |
+| World | Planet, world, map, and faction generation settings |
+| Schedules | Default and alternating colonist schedules |
+| Policies | Apparel, food, drug, and reading policies, plus pawn-type policy assignments |
+| Baby feeding | Automatic feeding and food restrictions based on parent relationship and lactation (Biotech) |
+| Medicine | Default treatment medicine, carried medicine, and carry amount |
+| Rewards | Quest reward preferences |
+| Resource categories | Default expanded state of resource-tree categories |
+| Storage | Stockpile zones, storage buildings, shelves, and custom storage-zone types |
+| Workbench bills | Default bills and ingredient-search, skill, and store settings for new workbenches |
+| Allowed areas | Default areas and automatic assignment to colonists, animals, and other pawns |
+| Fishing | Default fishing-zone settings (Odyssey) |
+| Work priorities | New-colonist priorities based on skills and passions |
+| Play settings | Defaults for gameplay toggles |
+| Miscellaneous | Starting xenotype, hostility response, pregnancy approach, plant type, caravan auto-select, temperature targets, mech work modes, and more |
+
+DLC-specific entries appear only when their required DLC is active.
+
+## Usage
+
+1. Open 1trickPwnyta's Defaults in Mod Settings.
+2. Select a category tile to edit its stored defaults.
+3. Use the checkbox in the upper-right corner of each category tile to enable or disable that category.
+4. Restart RimWorld after changing category activation.
+5. Configure settings backup, or create and restore backups, from General settings.
+
+A disabled category does not apply its defaults or enable its category-specific patches. Reading-policy database creation still uses a null-safe vanilla fallback when that category is disabled, so a missing ThingClass does not prevent game setup.
+
+## Versions and build
+
+The repository keeps version-specific folders for RimWorld 1.5, 1.6, and 1.7. The 1.7 development target is 1.7/Source/Source.csproj, which targets .NET 10 and references the RimWorld 1.7 assemblies.
+
+Run Build.bat from the mod root on Windows to build the 1.7 Release assembly. The build expects Assembly-CSharp.dll and UnityStubs.dll in the RimWorld installation root, plus the Harmony 3.0 RimWorld 1.7 assembly. GitHub Actions builds the same project and updates only 1.7/Assemblies/Defaults.dll after a successful build.
+
+## Translation and credits
+
+The original UI language files are retained. The Korean language folder currently translates the category-enable checkbox added in this repository; other inherited UI strings may still appear in English.
+
+Original author: 1trickPwnyta  
+Settings category icons: Jerek Dain  
+See the original source and About metadata for the remaining upstream credits and history.

@@ -1,0 +1,104 @@
+# AI_WORK_GUIDE.md — DefaultsMod 프로젝트 가이드
+
+> 작업 시작 시 프로젝트 README, 이 파일, RimWorldModBase 공통 개발 규칙을 순서대로 읽는다. C#·UI·빌드·문서·릴리스 작업은 해당 공통 SKILL.md도 읽는다.
+
+이 문서는 DefaultsMod 고유의 구조와 주의사항만 기록한다. 공통 개발 규칙을 복사하지 않는다.
+
+## 1. 프로젝트 개요
+
+- 모드 이름: 1trickPwnyta's Defaults
+- PackageId: defaults.1trickPwnyta
+- 저장소: https://github.com/RimWorldLilly/DefaultsMod
+- 개발 브랜치: experimental
+- 지원 버전 메타데이터: RimWorld 1.5, 1.6, 1.7
+- 주요 의존성: Harmony
+- 1.7 빌드 대상: 1.7/Source/Source.csproj, .NET SDK 10
+- 원작: 1trickPwnyta, https://github.com/1trickPwnyta/DefaultsMod
+
+1.5와 1.6의 버전 폴더는 기존 배포물을 보존한다. 신규 수정과 빌드 검증의 기준은 1.7이다.
+
+## 2. 구조와 핵심 파일
+
+| 경로 | 역할 | 주의사항 |
+|---|---|---|
+| About/About.xml | 모드 식별자, 지원 버전, 아이콘, 설명 | PackageId와 원작자 표기를 유지한다. |
+| 1.5/, 1.6/, 1.7/ | 게임 버전별 Def, 소스, DLL 및 리소스 | 신규 1.7 수정은 1.7 폴더에 적용한다. |
+| 1.7/Source/DefaultsMod.cs | 모드 초기화, Harmony 패치 등록, 설정 준비 완료 상태 | 독서 정책 안전 패치는 설정 worker 생성 전에 등록한다. |
+| 1.7/Source/Policies/VanillaPolicyStore.cs | 바닐라 정책 스냅샷 보관 | ReadingPolicyDatabase는 Lazy로 생성한다. |
+| 1.7/Source/Policies/ReadingPolicies/Patch_ReadingPolicyDatabase.cs | 독서 정책 데이터베이스 초기 생성 보호 및 기본 정책 복사 | ReadingPolicyDatabaseSafety 카테고리로 항상 먼저 패치한다. |
+| 1.7/Source/Workers/DefaultSettingsCategoryWorker.cs | 설정 카테고리 카드 및 worker 공통 동작 | DoButton의 우측 상단 체크박스는 카테고리 활성 상태를 바꾼다. |
+| 1.7/Source/UI/Dialog_MainSettings.cs | 메인 설정 화면, 검색, 카테고리 표시, 재시작 안내 | 활성 카테고리 변경 시 재시작 안내를 유지한다. |
+| 1.7/Defs/ | 설정 카테고리와 개별 설정 Def | workerClass/defName과 실제 C# 형식이 일치해야 한다. |
+| 1.7/Languages/ | 게임 내 번역 | Korean은 현재 추가한 체크박스 키만 부분 번역한다. |
+| Build.bat | 1.7 로컬 Release 빌드 | 실제 프로젝트 경로는 1.7/Source/Source.csproj다. |
+| .github/workflows/build.yml | 1.7 CI 빌드와 DLL 갱신 | 성공한 경우에만 1.7 DLL을 커밋한다. |
+| Deploy-Experimental.ps1, Deploy-Master.ps1 | 로컬 배포 사본 구성 | 버전 폴더 목록에 1.7을 포함한다. |
+
+## 3. 초기화 흐름과 정책 동작
+
+### Defaults 초기화
+
+DefaultsModInitializer의 초기화 순서는 중요하다.
+
+1. Harmony 인스턴스를 만든다.
+2. ReadingPolicyDatabaseSafety 패치를 먼저 적용한다.
+3. DefaultsSettings.PreLoadSettings()로 category worker와 초기 기본값을 준비한다.
+4. ModSettings를 읽고 신규 Def를 처리한다.
+5. SettingsInitialized를 true로 설정한다.
+6. 나머지 비분류 패치와 활성 카테고리별 패치를 등록한다.
+
+안전 패치를 설정 worker 생성 뒤로 이동하면 초기 독서 정책 생성에서 동일한 NullReferenceException이 재발할 수 있다.
+
+### ReadingPolicyDatabase null 보호
+
+바닐라 ReadingPolicyDatabase.GenerateStartingPolicies()는 모든 ThingDef에 thingClass가 있다고 가정하고 Book 파생 여부를 검사한다. 일부 모드의 ThingDef에서 thingClass == null이면 SameOrSubclassOf<Book>() 호출에서 NullReferenceException이 발생한다.
+
+- VanillaPolicyStore의 독서 정책 DB를 다른 정책 DB와 함께 즉시 생성하지 않는다.
+- ReadingPolicyDatabase는 Lazy 초기화로 미룬다.
+- GenerateSafeStartingPolicies는 thingClass != null 확인 후 Book 타입을 검사한다.
+- 안전 패치는 설정 준비 전, 정책 카테고리가 비활성화된 경우, 바닐라 정책 스냅샷 생성 중에 안전한 기본 정책을 생성한다.
+- 설정 준비 완료 후 Policies 카테고리가 활성화된 경우에만 저장된 Defaults 독서 정책을 새 게임 DB로 복사한다.
+
+이 가드 로직을 제거하거나 Harmony 등록 순서를 뒤로 옮기지 않는다.
+
+### 설정 카테고리 체크박스
+
+메인 설정 화면의 각 카테고리 타일 우측 상단 체크박스는 DefaultSettingsCategoryWorker.disabled를 반전한다. canDisable=false인 General 카테고리에는 체크박스를 표시하지 않는다. 카테고리 활성 상태는 기존 ModSettings 저장 경로를 사용하며, 변경 후 재시작 안내는 Dialog_MainSettings.PreClose()에서 처리한다.
+
+기존 우클릭 활성/비활성 메뉴는 호환 조작으로 유지한다.
+
+## 4. 1.7 빌드 설정
+
+1.7/Source/Source.csproj는 SDK 스타일 프로젝트이며 net10.0을 대상으로 한다. 소스 파일은 SDK 기본 C# 파일 탐색으로 포함한다.
+
+참조 기준:
+- RimWorld 루트의 Assembly-CSharp.dll
+- RimWorld 루트의 UnityStubs.dll
+- Steam Workshop Harmony 3.0의 2009463077/1.7/Assemblies/0Harmony.dll
+
+UnityEngine.CoreModule.dll을 별도로 추가하지 않는다. 게임 DLL은 RimWorldWin64_Data/Managed가 아닌 게임 설치 루트에서 찾는다. 프로젝트의 기본 GameRoot 상대경로는 1.7/Source 위치를 기준으로 계산한다.
+
+로컬 빌드는 모드 루트에서 Build.bat을 실행한다. GitHub Actions는 베이스 저장소의 dll/에서 참조 DLL을 가져와 같은 프로젝트를 빌드한다. 빌드 실패, DLL 생성 실패, DLL 변경 없음 상태에서 임의 커밋을 만들지 않는다.
+
+## 5. UI와 번역 주의사항
+
+- 설정 카테고리 타일의 체크박스는 Widgets.Checkbox를 사용한다. 체크박스 입력이 타일의 좌클릭 창 열기 이벤트로 전파되지 않도록 한다.
+- 비활성 오버레이를 그린 뒤 체크박스를 그려 비활성 상태에서도 다시 켤 수 있도록 유지한다.
+- General 카테고리(canDisable=false)는 체크박스 대상이 아니다.
+- 체크박스 번역 키: Defaults_UseCategory, Defaults_UseCategoryTip.
+- English는 기본 번역을 추가했고 Korean은 두 키의 부분 번역만 제공한다.
+
+## 6. 알려진 제한과 테스트
+
+- 현재 이 저장소의 신규 빌드 타깃은 RimWorld 1.7이다. 구버전 폴더의 기존 코드 및 DLL을 1.7 빌드 결과로 취급하지 않는다.
+- 코드 정적 검토, CI 컴파일, 실제 게임 실행 및 UI 확인은 서로 다른 검증 단계다. 각 결과를 분리해 기록한다.
+- 읽기 정책 문제는 여러 모드가 등록한 ThingDef 중 thingClass가 null인 항목으로 재현될 수 있다.
+- 화면 검증 시 모든 카테고리 체크박스, 비활성 카테고리 재활성화, 재시작 안내, Policies 카테고리 비활성화 상태의 새 게임 생성을 확인한다.
+
+## 7. 사용자 확정 사항
+
+- RimWorld 1.7을 신규 개발·빌드의 기준으로 사용한다.
+- 베이스 저장소의 DLL 경로 및 프로젝트 규칙을 따른다.
+- 프로젝트 파일명은 실제 저장소에 있는 Source.csproj이며 Mod.csproj라고 가정하지 않는다.
+- 1.5/1.6의 기존 폴더를 삭제하거나 1.7 산출물로 덮어쓰지 않는다.
+- 코드나 문서 변경 시 About 버전과 CHANGELOG를 같은 커밋에서 갱신한다.
