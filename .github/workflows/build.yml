@@ -50,9 +50,10 @@ jobs:
             throw "Build succeeded but 1.7/Assemblies/Defaults.dll was not created."
           }
 
-      - name: Commit built mod DLL
+      - name: Commit built mod DLL and release metadata
         shell: pwsh
         run: |
+          $ErrorActionPreference = "Stop"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- "1.7/Assemblies/Defaults.dll"
@@ -61,6 +62,29 @@ jobs:
             Write-Host "The built DLL has no changes; no commit is needed."
             exit 0
           }
+
+          # Keep the release patch equal to the commit count after this build commit.
+          $aboutPath = "About/About.xml"
+          $aboutText = [System.IO.File]::ReadAllText($aboutPath)
+          $versionMatch = [regex]::Match($aboutText, '<modVersion(?:\s+[^>]*)?>(\d+)\.(\d+)\.(\d+)</modVersion>')
+          if (-not $versionMatch.Success) {
+            throw "Could not find a semantic modVersion in About/About.xml."
+          }
+          $major = $versionMatch.Groups[1].Value
+          $minor = $versionMatch.Groups[2].Value
+          $nextPatch = [int](git rev-list --count HEAD) + 1
+          $nextVersion = "$major.$minor.$nextPatch"
+          $oldVersionTag = $versionMatch.Value
+          $newVersionTag = [regex]::Replace($oldVersionTag, '\d+\.\d+\.\d+', $nextVersion)
+          $aboutText = $aboutText.Replace($oldVersionTag, $newVersionTag)
+          [System.IO.File]::WriteAllText($aboutPath, $aboutText, [System.Text.UTF8Encoding]::new($true))
+
+          $changelogPath = "CHANGELOG.txt"
+          $changelog = [System.IO.File]::ReadAllText($changelogPath)
+          $entry = "v$nextVersion`n- [빌드] GitHub Actions에서 RimWorld 1.7 Release DLL을 생성하고 저장소에 반영`n`n"
+          [System.IO.File]::WriteAllText($changelogPath, $entry + $changelog, [System.Text.UTF8Encoding]::new($false))
+
+          git add -- "About/About.xml" "CHANGELOG.txt"
           git commit -m "Build: update 1.7/Assemblies/Defaults.dll [skip ci]"
           if ($LASTEXITCODE -ne 0) {
             exit $LASTEXITCODE
