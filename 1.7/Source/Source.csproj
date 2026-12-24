@@ -29,4 +29,9 @@
       <Private>false</Private>
     </Reference>
   </ItemGroup>
+
+  <ItemGroup>
+    <!-- This legacy file is no longer part of the 1.6 project and references removed settings. -->
+    <Compile Remove="PlantType/**/*.cs" />
+  </ItemGroup>
 </Project>

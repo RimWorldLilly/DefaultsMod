@@ -18,7 +18,14 @@ namespace Defaults.Policies
         private static readonly Lazy<ReadingPolicyDatabase> readingPolicies =
             new Lazy<ReadingPolicyDatabase>(CreateReadingPolicyDatabase);
 
+        public static readonly bool loaded;
+
         private static bool generatingVanillaPolicies;
+
+        static VanillaPolicyStore()
+        {
+            loaded = true;
+        }
 
         public static bool IsGeneratingVanillaPolicies => generatingVanillaPolicies;
 

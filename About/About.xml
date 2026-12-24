@@ -4,7 +4,7 @@
 	<author>1trickPwnyta</author>
 	<packageId>defaults.1trickPwnyta</packageId>
 	<modIconPath>Lilly_64</modIconPath>
-	<modVersion>1.10.229</modVersion>
+	<modVersion>1.10.230</modVersion>
 	<supportedVersions>
 		<li>1.5</li>
 		<li>1.6</li>
@@ -16,9 +16,11 @@
 [English]
 Save reusable defaults for colony setup and automatically apply them to schedules, policies, world and storyteller settings, medicine, work priorities, workbench bills, and other gameplay systems.
 
-[설명서]
+More details:
 한국어: https://github.com/RimWorldLilly/DefaultsMod/blob/experimental/README.ko.md
-English: https://github.com/RimWorldLilly/DefaultsMod/blob/experimental/README.en.md]]></description>
+English: https://github.com/RimWorldLilly/DefaultsMod/blob/experimental/README.en.md
+
+Source code: https://github.com/RimWorldLilly/DefaultsMod]]></description>
 	<url>https://github.com/RimWorldLilly/DefaultsMod</url>
 	<modDependencies>
 		<li>

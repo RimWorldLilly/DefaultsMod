@@ -177,12 +177,14 @@ namespace Defaults.Workers
             }
 
             // Keep category activation visible instead of hiding it in the right-click menu.
+            bool mouseOverCategoryCheckbox = false;
             if (def.canDisable)
             {
                 bool wasEnabled = !disabled;
                 bool enabled = wasEnabled;
                 Rect checkboxRect = new Rect(rect.xMax - 30f, rect.y + 5f, 24f, 24f);
                 Widgets.Checkbox(checkboxRect.position, ref enabled, checkboxRect.width);
+                mouseOverCategoryCheckbox = Mouse.IsOver(checkboxRect);
                 if (enabled != wasEnabled)
                 {
                     disabled = !enabled;
@@ -192,7 +194,7 @@ namespace Defaults.Workers
 
             if (Mouse.IsOver(rect) && Event.current.type == EventType.MouseUp)
             {
-                if (Event.current.button == 0)
+                if (Event.current.button == 0 && !mouseOverCategoryCheckbox)
                 {
                     OpenSettings();
                 }

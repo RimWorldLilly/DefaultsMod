@@ -1,3 +1,9 @@
+v1.10.230
+- [수정] 정책 데이터베이스 패치와의 호환성을 위해 VanillaPolicyStore.loaded 플래그 복구
+- [수정] 체크박스 클릭이 카테고리 설정 창 열기로 전파되지 않도록 입력 영역 분리
+- [빌드] 기존 프로젝트에서 제외되던 구형 PlantType 소스를 1.7 SDK 자동 포함 대상에서 제외
+- [문서] About 설명에 More details 및 Source code 링크를 베이스 규칙에 맞게 정리
+
 v1.10.229
 - [수정] 독서 정책 생성 시 ThingDef.thingClass가 null인 항목을 안전하게 건너뛰도록 하고 ReadingPolicyDatabase 초기화를 지연
 - [수정] 정책 설정 worker가 생성되기 전에 독서 정책 안전 패치를 등록해 새 게임 및 설정 초기화의 NullReferenceException 방지
