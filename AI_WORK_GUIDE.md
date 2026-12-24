@@ -78,7 +78,7 @@ DefaultsModInitializer의 초기화 순서는 중요하다.
 
 UnityEngine.CoreModule.dll을 별도로 추가하지 않는다. 게임 DLL은 RimWorldWin64_Data/Managed가 아닌 게임 설치 루트에서 찾는다. 프로젝트의 기본 GameRoot 상대경로는 1.7/Source 위치를 기준으로 계산한다.
 
-로컬 빌드는 모드 루트에서 Build.bat을 실행한다. GitHub Actions는 베이스 저장소의 dll/에서 참조 DLL을 가져와 같은 프로젝트를 빌드한다. 빌드 실패, DLL 생성 실패, DLL 변경 없음 상태에서 임의 커밋을 만들지 않는다.
+로컬 빌드는 모드 루트에서 Build.bat을 실행한다. GitHub Actions는 베이스 저장소의 dll/에서 참조 DLL을 가져와 같은 프로젝트를 빌드한다. DLL이 변경된 경우에만 산출 DLL, About PATCH(해당 빌드 커밋까지의 누적 커밋 수), CHANGELOG를 같은 커밋으로 갱신한다. 빌드 실패, DLL 생성 실패, DLL 변경 없음 상태에서는 커밋하지 않는다.
 
 ## 5. UI와 번역 주의사항
 

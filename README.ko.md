@@ -44,7 +44,7 @@ DLC 전용 항목은 해당 DLC가 활성화된 경우에만 표시됩니다.
 
 저장소는 RimWorld 1.5, 1.6, 1.7 버전별 폴더를 유지합니다. 새 1.7 작업 대상은 1.7/Source/Source.csproj이며 .NET SDK 10과 RimWorld 1.7 참조 DLL을 사용합니다.
 
-Windows에서 모드 루트의 Build.bat을 실행하면 1.7 어셈블리를 Release로 빌드합니다. 필요한 파일은 RimWorld 설치 폴더의 Assembly-CSharp.dll, UnityStubs.dll, 그리고 Harmony 3.0의 1.7 어셈블리입니다. GitHub Actions도 같은 프로젝트를 빌드하고 성공한 경우 1.7/Assemblies/Defaults.dll만 갱신합니다.
+Windows에서 모드 루트의 Build.bat을 실행하면 1.7 어셈블리를 Release로 빌드합니다. 필요한 파일은 RimWorld 설치 폴더의 Assembly-CSharp.dll, UnityStubs.dll, 그리고 Harmony 3.0의 1.7 어셈블리입니다. GitHub Actions도 같은 프로젝트를 빌드합니다. DLL 내용이 바뀌면 1.7/Assemblies/Defaults.dll과 About 버전의 PATCH, CHANGELOG 항목을 같은 커밋으로 반영합니다. PATCH는 해당 커밋까지 포함한 브랜치 누적 커밋 수에 맞춰집니다.
 
 ## 번역 및 크레딧
 

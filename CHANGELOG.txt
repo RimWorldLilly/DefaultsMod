@@ -1,3 +1,10 @@
+v1.10.232
+- [빌드/문서] CI의 DLL 갱신 커밋에도 About PATCH와 CHANGELOG를 함께 갱신하도록 자동 빌드 흐름 보완
+- [버전] About PATCH를 기본 브랜치 누적 커밋 수 232에 맞춤
+
+v1.10.231
+- [빌드] GitHub Actions에서 RimWorld 1.7 Release 빌드 성공 및 1.7/Assemblies/Defaults.dll 반영
+
 v1.10.230
 - [수정] 정책 데이터베이스 패치와의 호환성을 위해 VanillaPolicyStore.loaded 플래그 복구
 - [수정] 체크박스 클릭이 카테고리 설정 창 열기로 전파되지 않도록 입력 영역 분리

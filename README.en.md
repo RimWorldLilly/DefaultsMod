@@ -44,7 +44,7 @@ A disabled category does not apply its defaults or enable its category-specific 
 
 The repository keeps version-specific folders for RimWorld 1.5, 1.6, and 1.7. The 1.7 development target is 1.7/Source/Source.csproj, which targets .NET 10 and references the RimWorld 1.7 assemblies.
 
-Run Build.bat from the mod root on Windows to build the 1.7 Release assembly. The build expects Assembly-CSharp.dll and UnityStubs.dll in the RimWorld installation root, plus the Harmony 3.0 RimWorld 1.7 assembly. GitHub Actions builds the same project and updates only 1.7/Assemblies/Defaults.dll after a successful build.
+Run Build.bat from the mod root on Windows to build the 1.7 Release assembly. The build expects Assembly-CSharp.dll and UnityStubs.dll in the RimWorld installation root, plus the Harmony 3.0 RimWorld 1.7 assembly. GitHub Actions builds the same project. When the DLL changes, it commits 1.7/Assemblies/Defaults.dll together with the matching About PATCH number and CHANGELOG entry. The PATCH value is calculated from the branch's cumulative commit count including that build commit.
 
 ## Translation and credits
 
