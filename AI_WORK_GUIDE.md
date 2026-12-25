@@ -116,10 +116,10 @@ UnityEngine.CoreModule.dll을 별도로 추가하지 않는다. 게임 DLL은 Ri
 - 코드나 문서 변경 시 About 버전과 CHANGELOG를 같은 커밋에서 갱신한다.
 
 
-### 낚시 구역 최소 개체수 비율
+### Fishing-zone minimum population threshold
 
-- `FishingZoneOptions.DefaultFishTargetPopulation`은 0~1 비율이며 0은 유효한 값이다.
-- `FishingUtility.SetDefaultFishingZoneSettings`는 값을 `Mathf.Clamp01`로 범위만 제한하고, 바닐라의 최소 10마리 기준(`10f / MaxPopulation`)을 덧씌우지 않는다.
-- `Patch_ITab_Fishing`은 Odyssey의 `ITab_Fishing.FillTab`에서 슬라이더 하한 계산에 쓰이는 10f 상수를 0f로 바꾼다. 낚시 탭의 다른 10f 레이아웃 간격은 변경하지 않는다.
-- 반복 모드가 DoForever이고 최소 개체수 비율이 0이면, 수역의 물고기 개체수가 0이 될 때까지 개체수 조건으로는 낚시를 중단하지 않는다. 금지, 얼음, 낚시 가능 셀, 기타 바닐라 조건은 별도로 적용된다.
-- 새 Def/게임 버전으로 인해 transpiler 패턴이 정확히 한 곳에서 발견되지 않으면 원본 코드를 유지하고 경고를 기록한다.
+- `FishingZoneOptions.DefaultFishTargetPopulation` stores a 0–1 percentage.
+- When applying defaults in `FishingUtility.SetDefaultFishingZoneSettings`, calculate the vanilla minimum as `10f / waterBody.MaxPopulation` and assign the greater of that value and the configured percentage. Clamp the final result to 0–1; guard against missing cells, a missing WaterBody, or a non-positive MaxPopulation.
+- A configured 0% therefore means the vanilla minimum of 10 fish, not fishing down to zero.
+- Do not transpile `ITab_Fishing.FillTab`. Keep the vanilla Fishing tab slider's lower bound, which represents the same 10-fish minimum.
+- If the water body's maximum population is below 10, the effective threshold is clamped to 100%.
