@@ -50,7 +50,7 @@ namespace Defaults.Fishing
 
             if (minimumPopulationConstants.Count != 1)
             {
-                Log.Warning($"[Defaults] Could not safely identify the vanilla fishing population minimum in ITab_Fishing.FillTab (matches: {minimumPopulationConstants.Count}). Keeping the original UI slider limit.");
+                Verse.Log.Warning($"[Defaults] Could not safely identify the vanilla fishing population minimum in ITab_Fishing.FillTab (matches: {minimumPopulationConstants.Count}). Keeping the original UI slider limit.");
                 return code;
             }
 
