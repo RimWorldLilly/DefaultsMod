@@ -10,19 +10,19 @@
 - PackageId: defaults.1trickPwnyta
 - 저장소: https://github.com/RimWorldLilly/DefaultsMod
 - 개발 브랜치: experimental
-- 지원 버전 메타데이터: RimWorld 1.5, 1.6, 1.7
+- 지원 버전 메타데이터: RimWorld 1.7 only
 - 주요 의존성: Harmony
 - 1.7 빌드 대상: 1.7/Source/Source.csproj, .NET SDK 10
 - 원작: 1trickPwnyta, https://github.com/1trickPwnyta/DefaultsMod
 
-1.5와 1.6의 버전 폴더는 기존 배포물을 보존한다. 신규 수정과 빌드 검증의 기준은 1.7이다.
+저장소에는 1.7 폴더만 유지한다. 구버전 폴더와 지원 메타데이터는 제거한다.
 
 ## 2. 구조와 핵심 파일
 
 | 경로 | 역할 | 주의사항 |
 |---|---|---|
 | About/About.xml | 모드 식별자, 지원 버전, 아이콘, 설명 | PackageId와 원작자 표기를 유지한다. |
-| 1.5/, 1.6/, 1.7/ | 게임 버전별 Def, 소스, DLL 및 리소스 | 신규 1.7 수정은 1.7 폴더에 적용한다. |
+| 1.7/ | 유일한 지원 버전의 Def, 소스, DLL 및 리소스 | 모든 게임 코드와 리소스 변경은 이 폴더에 적용한다. |
 | 1.7/Source/DefaultsMod.cs | 모드 초기화, Harmony 패치 등록, 설정 준비 완료 상태 | 독서 정책 안전 패치는 설정 worker 생성 전에 등록한다. |
 | 1.7/Source/Policies/VanillaPolicyStore.cs | 바닐라 정책 스냅샷 보관 | ReadingPolicyDatabase는 Lazy로 생성한다. |
 | 1.7/Source/Policies/ReadingPolicies/Patch_ReadingPolicyDatabase.cs | 독서 정책 데이터베이스 초기 생성 보호 및 기본 정책 복사 | ReadingPolicyDatabaseSafety 카테고리로 항상 먼저 패치한다. |
@@ -32,7 +32,7 @@
 | 1.7/Languages/ | 게임 내 번역 | Korean은 현재 추가한 체크박스 키만 부분 번역한다. |
 | Build.bat | 1.7 로컬 Release 빌드 | 실제 프로젝트 경로는 1.7/Source/Source.csproj다. |
 | .github/workflows/build.yml | 1.7 CI 빌드와 DLL 갱신 | 성공한 경우에만 1.7 DLL을 커밋한다. |
-| Deploy-Experimental.ps1, Deploy-Master.ps1 | 로컬 배포 사본 구성 | 버전 폴더 목록에 1.7을 포함한다. |
+| Deploy-Experimental.ps1, Deploy-Master.ps1 | 로컬 배포 사본 구성 | 루트 공통 파일과 1.7 폴더만 배포한다. |
 
 ## 3. 초기화 흐름과 정책 동작
 
@@ -67,7 +67,18 @@ DefaultsModInitializer의 초기화 순서는 중요하다.
 
 기존 우클릭 활성/비활성 메뉴는 호환 조작으로 유지한다.
 
-## 4. 1.7 빌드 설정
+## 4. 정책 초기화 및 신규 Def 처리
+
+### HandleNewDefs의 비동기 초기화 예외
+
+- 사용자 로그의 Defaults.Policies.DefaultSettingsCategoryWorker_Policies.HandleNewDefs 예외를 1.7/Assemblies/Defaults.dll의 IL과 대조했다.
+- 로그 토큰 0x060001F1의 메서드 본문에서 +0xCE 부근은 defaultFoodPolicies 필드를 읽고 열거자를 얻는 루프 진입부다. 해당 리스트가 null이면 foreach의 GetEnumerator 호출에서 NullReferenceException이 발생한다.
+- HandleNewDefs 진입 시 EnsurePolicyCollections()를 호출해 정책 목록과 잠금 집합을 확인한다. null/빈 컬렉션은 바닐라 기본 정책으로 복구하고, null 항목은 제거한다.
+- 각 정책과 ThingFilter 참조를 개별 확인한다. 선택적 ThingCategoryDefOf 및 Nutrition Def 참조도 null-safe하게 처리한다.
+- ValidateDrugPolicies는 PostLoadInit이 아니거나 정책 목록이 없을 때 즉시 반환하고, null 정책·항목·약물 참조를 건너뛴다.
+- ReadingPolicyDatabaseSafety Harmony 패치 선등록과 Lazy 독서 정책 DB 초기화는 그대로 유지한다.
+
+## 5. 1.7 빌드 설정
 
 1.7/Source/Source.csproj는 SDK 스타일 프로젝트이며 net10.0을 대상으로 한다. 소스 파일은 SDK 기본 C# 파일 탐색으로 포함한다.
 
@@ -80,7 +91,7 @@ UnityEngine.CoreModule.dll을 별도로 추가하지 않는다. 게임 DLL은 Ri
 
 로컬 빌드는 모드 루트에서 Build.bat을 실행한다. GitHub Actions는 베이스 저장소의 dll/에서 참조 DLL을 가져와 같은 프로젝트를 빌드한다. DLL이 변경된 경우에만 산출 DLL, About PATCH(해당 빌드 커밋까지의 누적 커밋 수), CHANGELOG를 같은 커밋으로 갱신한다. 빌드 실패, DLL 생성 실패, DLL 변경 없음 상태에서는 커밋하지 않는다.
 
-## 5. UI와 번역 주의사항
+## 6. UI와 번역 주의사항
 
 - 설정 카테고리 타일의 체크박스는 Widgets.Checkbox를 사용한다. 체크박스 입력이 타일의 좌클릭 창 열기 이벤트로 전파되지 않도록 한다.
 - 비활성 오버레이를 그린 뒤 체크박스를 그려 비활성 상태에서도 다시 켤 수 있도록 유지한다.
@@ -88,17 +99,17 @@ UnityEngine.CoreModule.dll을 별도로 추가하지 않는다. 게임 DLL은 Ri
 - 체크박스 번역 키: Defaults_UseCategory, Defaults_UseCategoryTip.
 - English는 기본 번역을 추가했고 Korean은 두 키의 부분 번역만 제공한다.
 
-## 6. 알려진 제한과 테스트
+## 7. 알려진 제한과 테스트
 
-- 현재 이 저장소의 신규 빌드 타깃은 RimWorld 1.7이다. 구버전 폴더의 기존 코드 및 DLL을 1.7 빌드 결과로 취급하지 않는다.
+- 이 저장소의 유일한 빌드·배포 타깃은 RimWorld 1.7이다. 1.5 및 1.6 폴더는 저장소에서 제거되었다.
 - 코드 정적 검토, CI 컴파일, 실제 게임 실행 및 UI 확인은 서로 다른 검증 단계다. 각 결과를 분리해 기록한다.
 - 읽기 정책 문제는 여러 모드가 등록한 ThingDef 중 thingClass가 null인 항목으로 재현될 수 있다.
 - 화면 검증 시 모든 카테고리 체크박스, 비활성 카테고리 재활성화, 재시작 안내, Policies 카테고리 비활성화 상태의 새 게임 생성을 확인한다.
 
-## 7. 사용자 확정 사항
+## 8. 사용자 확정 사항
 
 - RimWorld 1.7을 신규 개발·빌드의 기준으로 사용한다.
 - 베이스 저장소의 DLL 경로 및 프로젝트 규칙을 따른다.
 - 프로젝트 파일명은 실제 저장소에 있는 Source.csproj이며 Mod.csproj라고 가정하지 않는다.
-- 1.5/1.6의 기존 폴더를 삭제하거나 1.7 산출물로 덮어쓰지 않는다.
+- 구버전 폴더를 다시 추가하지 않는다. 모든 버전 메타데이터와 배포 스크립트는 1.7만 대상으로 유지한다.
 - 코드나 문서 변경 시 About 버전과 CHANGELOG를 같은 커밋에서 갱신한다.

@@ -4,23 +4,46 @@
 	<author>1trickPwnyta</author>
 	<packageId>defaults.1trickPwnyta</packageId>
 	<modIconPath>Lilly_64</modIconPath>
-	<modVersion>1.10.233</modVersion>
+	<modVersion>1.10.235</modVersion>
 	<supportedVersions>
-		<li>1.5</li>
-		<li>1.6</li>
 		<li>1.7</li>
 	</supportedVersions>
 	<description><![CDATA[[한국어]
-식민지를 시작할 때 반복해서 설정하는 일정, 정책, 월드·스토리텔러 설정, 의약품, 작업 우선순위, 제작대 명령 등의 기본값을 저장하고 자동으로 적용합니다.
+RimWorld 식민지 시작과 게임 진행 중 반복해서 지정하는 일정, 정책, 의약품, 월드·스토리텔러 설정, 작업 우선순위 및 제작대 명령 등의 기본값을 저장하고 적용합니다.
 
 [English]
-Save reusable defaults for colony setup and automatically apply them to schedules, policies, world and storyteller settings, medicine, work priorities, workbench bills, and other gameplay systems.
+Save and apply reusable defaults for RimWorld colony setup and gameplay, including schedules, policies, medicine, world and storyteller settings, work priorities, and workbench bills.
 
 More details:
 한국어: https://github.com/RimWorldLilly/DefaultsMod/blob/experimental/README.ko.md
 English: https://github.com/RimWorldLilly/DefaultsMod/blob/experimental/README.en.md
 
-Source code: https://github.com/RimWorldLilly/DefaultsMod]]></description>
+Source code:
+https://github.com/RimWorldLilly/DefaultsMod
+
+[원작 및 크레딧]
+원작자 및 원본 모드: 1trickPwnyta
+원본 저장소: https://github.com/1trickPwnyta/DefaultsMod
+원작 About: https://github.com/1trickPwnyta/DefaultsMod/blob/experimental/About/About.xml
+설정 카테고리 아이콘: Jerek Dain
+모드 아이콘: mouse_draws (https://twitter.com/mouse_draws)
+기여자: scarf005, a-certain-existence
+현재 유지보수 및 RimWorld 1.7 호환성 작업: RimWorldLilly
+
+[저작권 및 라이선스 상태]
+원작 저장소와 이 저장소에서 LICENSE/NOTICE 파일 또는 명시적인 라이선스 선언을 확인하지 못했습니다. 원작 About에도 라이선스 선언이나 별도의 저작권 문구가 없습니다. 따라서 원작 및 파생 작업의 라이선스와 재배포 권한은 미확인 상태입니다.
+
+[Original source and credits]
+Original author and mod: 1trickPwnyta
+Original repository: https://github.com/1trickPwnyta/DefaultsMod
+Original About: https://github.com/1trickPwnyta/DefaultsMod/blob/experimental/About/About.xml
+Settings category icons: Jerek Dain
+Mod icon: mouse_draws (https://twitter.com/mouse_draws)
+Contributors: scarf005, a-certain-existence
+Current maintenance and RimWorld 1.7 compatibility work: RimWorldLilly
+
+[Copyright and license status]
+No LICENSE/NOTICE file or explicit license declaration was found in the upstream repository or this repository. The original About also contains no license declaration or separate copyright notice. The license status and redistribution permissions for the original and derivative work therefore remain unconfirmed.]]></description>
 	<url>https://github.com/RimWorldLilly/DefaultsMod</url>
 	<modDependencies>
 		<li>

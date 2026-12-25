@@ -4,7 +4,7 @@
 
 # 1trickPwnyta's Defaults
 
-RimWorld에서 매번 반복하는 정착지 설정을 기본값으로 저장하고 자동 적용하는 모드입니다. 새 게임 준비뿐 아니라 신규 정착민, 제작대, 구역 등 게임 내 여러 대상에 적용할 기본 동작을 관리합니다.
+RimWorld 1.7 전용 모드입니다. 매번 반복하는 정착지 설정을 기본값으로 저장하고 자동 적용합니다. 새 게임 준비뿐 아니라 신규 정착민, 제작대, 구역 등 게임 내 여러 대상에 적용할 기본 동작을 관리합니다.
 
 이 저장소는 원작자 1trickPwnyta의 [Defaults 모드](https://github.com/1trickPwnyta/DefaultsMod)를 기반으로 유지·호환성 작업을 진행합니다. 원작 기능과 저작자 표기를 보존합니다.
 
@@ -42,14 +42,17 @@ DLC 전용 항목은 해당 DLC가 활성화된 경우에만 표시됩니다.
 
 ## 버전과 빌드
 
-저장소는 RimWorld 1.5, 1.6, 1.7 버전별 폴더를 유지합니다. 새 1.7 작업 대상은 1.7/Source/Source.csproj이며 .NET SDK 10과 RimWorld 1.7 참조 DLL을 사용합니다.
+이 저장소는 RimWorld 1.7만 지원합니다. 빌드 대상은 1.7/Source/Source.csproj이며 .NET SDK 10과 RimWorld 1.7 참조 DLL을 사용합니다.
 
-Windows에서 모드 루트의 Build.bat을 실행하면 1.7 어셈블리를 Release로 빌드합니다. 필요한 파일은 RimWorld 설치 폴더의 Assembly-CSharp.dll, UnityStubs.dll, 그리고 Harmony 3.0의 1.7 어셈블리입니다. GitHub Actions도 같은 프로젝트를 빌드합니다. DLL 내용이 바뀌면 1.7/Assemblies/Defaults.dll과 About 버전의 PATCH, CHANGELOG 항목을 같은 커밋으로 반영합니다. PATCH는 해당 커밋까지 포함한 브랜치 누적 커밋 수에 맞춰집니다.
+Windows에서 모드 루트의 Build.bat을 실행하면 1.7 어셈블리를 Release로 빌드합니다. 배포 스크립트도 루트 About/텍스처와 1.7 폴더만 포함합니다. 필요한 파일은 RimWorld 설치 폴더의 Assembly-CSharp.dll, UnityStubs.dll, 그리고 Harmony 3.0의 1.7 어셈블리입니다. GitHub Actions도 같은 프로젝트를 빌드합니다. DLL 내용이 바뀌면 1.7/Assemblies/Defaults.dll과 About 버전의 PATCH, CHANGELOG 항목을 같은 커밋으로 반영합니다. PATCH는 해당 커밋까지 포함한 브랜치 누적 커밋 수에 맞춰집니다.
 
 ## 번역 및 크레딧
 
 기본 UI 데이터는 원작 언어 파일을 계승합니다. 현재 Korean 폴더에는 이 저장소에서 추가한 카테고리 사용 체크박스 문구만 번역되어 있으며, 그 밖의 원작 UI 문구는 영어로 표시될 수 있습니다.
 
 원작자: 1trickPwnyta  
+원본 저장소: https://github.com/1trickPwnyta/DefaultsMod  
 설정 카테고리 아이콘: Jerek Dain  
-기타 원작 크레딧과 업데이트 기록은 원작 출처 및 About 문서를 참고하세요.
+모드 아이콘: mouse_draws  
+기여자: scarf005, a-certain-existence  
+라이선스: 원작과 이 저장소 모두 LICENSE/NOTICE 또는 명시적 라이선스 선언을 확인하지 못했습니다. 라이선스와 재배포 권한은 미확인 상태입니다.

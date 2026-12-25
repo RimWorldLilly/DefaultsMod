@@ -4,7 +4,7 @@
 
 # 1trickPwnyta's Defaults
 
-Save reusable defaults for RimWorld colony setup and automatically apply them to relevant gameplay systems, including new colonies, pawns, workbenches, and zones.
+A RimWorld 1.7-only mod that saves reusable defaults for colony setup and automatically applies them to relevant gameplay systems, including new colonies, pawns, workbenches, and zones.
 
 This repository maintains compatibility work based on the original [Defaults mod by 1trickPwnyta](https://github.com/1trickPwnyta/DefaultsMod). Original attribution and credits are retained.
 
@@ -42,14 +42,17 @@ A disabled category does not apply its defaults or enable its category-specific 
 
 ## Versions and build
 
-The repository keeps version-specific folders for RimWorld 1.5, 1.6, and 1.7. The 1.7 development target is 1.7/Source/Source.csproj, which targets .NET 10 and references the RimWorld 1.7 assemblies.
+This repository supports RimWorld 1.7 only. The build target is 1.7/Source/Source.csproj, which targets .NET 10 and references the RimWorld 1.7 assemblies.
 
-Run Build.bat from the mod root on Windows to build the 1.7 Release assembly. The build expects Assembly-CSharp.dll and UnityStubs.dll in the RimWorld installation root, plus the Harmony 3.0 RimWorld 1.7 assembly. GitHub Actions builds the same project. When the DLL changes, it commits 1.7/Assemblies/Defaults.dll together with the matching About PATCH number and CHANGELOG entry. The PATCH value is calculated from the branch's cumulative commit count including that build commit.
+Run Build.bat from the mod root on Windows to build the 1.7 Release assembly. The deployment scripts include only root About/textures and the 1.7 folder. The build expects Assembly-CSharp.dll and UnityStubs.dll in the RimWorld installation root, plus the Harmony 3.0 RimWorld 1.7 assembly. GitHub Actions builds the same project. When the DLL changes, it commits 1.7/Assemblies/Defaults.dll together with the matching About PATCH number and CHANGELOG entry. The PATCH value is calculated from the branch's cumulative commit count including that build commit.
 
 ## Translation and credits
 
 The original UI language files are retained. The Korean language folder currently translates the category-enable checkbox added in this repository; other inherited UI strings may still appear in English.
 
 Original author: 1trickPwnyta  
+Original repository: https://github.com/1trickPwnyta/DefaultsMod  
 Settings category icons: Jerek Dain  
-See the original source and About metadata for the remaining upstream credits and history.
+Mod icon: mouse_draws  
+Contributors: scarf005, a-certain-existence  
+License: No LICENSE/NOTICE file or explicit license declaration was found in the upstream repository or this repository. The license and redistribution permissions remain unconfirmed.

@@ -76,72 +76,174 @@ namespace Defaults.Policies
 
         public override void HandleNewDefs(IEnumerable<Def> defs)
         {
+            // Settings can be incomplete while the game initializes asynchronously.
+            // Repair missing policy collections before any foreach calls GetEnumerator.
+            EnsurePolicyCollections();
+
+            if (defs == null)
+            {
+                return;
+            }
+
+            List<ThingDef> thingDefs = defs.OfType<ThingDef>().ToList();
+            List<SpecialThingFilterDef> specialThingFilterDefs = defs.OfType<SpecialThingFilterDef>().ToList();
+
+            var apparelThingDefs = ThingCategoryDefOf.Apparel?.DescendantThingDefs;
+            var bookEffectFilters = ThingCategoryDefOf.BookEffects?.DescendantSpecialThingFilterDefs;
+            StatDef nutritionStat = StatDefOf.Nutrition;
+            ThingDef hemogenPack = ModsConfig.BiotechActive ? ThingDefOf.HemogenPack : null;
+
             foreach (ApparelPolicy policy in defaultApparelPolicies)
             {
-                if (!policy.IsLocked())
+                if (policy == null || policy.filter == null || !IsPolicyUnlocked(policy))
                 {
-                    foreach (ThingDef def in defs.OfType<ThingDef>())
+                    continue;
+                }
+
+                foreach (ThingDef thingDef in thingDefs)
+                {
+                    if (apparelThingDefs != null && apparelThingDefs.Contains(thingDef))
                     {
-                        if (ThingCategoryDefOf.Apparel.DescendantThingDefs.Contains(def))
-                        {
-                            policy.filter.SetAllow(def, true);
-                        }
+                        policy.filter.SetAllow(thingDef, true);
                     }
-                    foreach (SpecialThingFilterDef def in defs.OfType<SpecialThingFilterDef>())
+                }
+
+                foreach (SpecialThingFilterDef filterDef in specialThingFilterDefs)
+                {
+                    if (filterDef != null && !filterDef.allowedByDefault)
                     {
-                        if (!def.allowedByDefault)
-                        {
-                            policy.filter.SetAllow(def, false);
-                        }
+                        policy.filter.SetAllow(filterDef, false);
                     }
                 }
             }
 
             foreach (FoodPolicy policy in defaultFoodPolicies)
             {
-                if (!policy.IsLocked())
+                if (policy == null || policy.filter == null || !IsPolicyUnlocked(policy))
                 {
-                    foreach (ThingDef def in defs.OfType<ThingDef>())
+                    continue;
+                }
+
+                foreach (ThingDef thingDef in thingDefs)
+                {
+                    if (thingDef == null)
                     {
-                        if (def.GetStatValueAbstract(StatDefOf.Nutrition, null) > 0f)
-                        {
-                            policy.filter.SetAllow(def, true);
-                        }
-                        if (ModsConfig.BiotechActive && def == ThingDefOf.HemogenPack)
-                        {
-                            policy.filter.SetAllow(def, false);
-                        }
+                        continue;
                     }
-                    foreach (SpecialThingFilterDef def in defs.OfType<SpecialThingFilterDef>())
+
+                    if (nutritionStat != null && thingDef.GetStatValueAbstract(nutritionStat, null) > 0f)
                     {
-                        if (!def.allowedByDefault)
-                        {
-                            policy.filter.SetAllow(def, false);
-                        }
+                        policy.filter.SetAllow(thingDef, true);
+                    }
+
+                    if (hemogenPack != null && thingDef == hemogenPack)
+                    {
+                        policy.filter.SetAllow(thingDef, false);
+                    }
+                }
+
+                foreach (SpecialThingFilterDef filterDef in specialThingFilterDefs)
+                {
+                    if (filterDef != null && !filterDef.allowedByDefault)
+                    {
+                        policy.filter.SetAllow(filterDef, false);
                     }
                 }
             }
 
             foreach (ReadingPolicy policy in defaultReadingPolicies)
             {
-                if (!policy.IsLocked())
+                if (policy == null || !IsPolicyUnlocked(policy))
                 {
-                    foreach (ThingDef def in defs.OfType<ThingDef>())
+                    continue;
+                }
+
+                if (policy.defFilter != null)
+                {
+                    foreach (ThingDef thingDef in thingDefs)
                     {
-                        if (def.HasComp<CompBook>())
+                        if (thingDef != null && thingDef.HasComp<CompBook>())
                         {
-                            policy.defFilter.SetAllow(def, true);
+                            policy.defFilter.SetAllow(thingDef, true);
                         }
                     }
-                    foreach (SpecialThingFilterDef def in defs.OfType<SpecialThingFilterDef>())
+                }
+
+                if (policy.effectFilter != null && bookEffectFilters != null)
+                {
+                    foreach (SpecialThingFilterDef filterDef in specialThingFilterDefs)
                     {
-                        if (!def.allowedByDefault && ThingCategoryDefOf.BookEffects.DescendantSpecialThingFilterDefs.Contains(def))
+                        if (filterDef != null
+                            && !filterDef.allowedByDefault
+                            && bookEffectFilters.Contains(filterDef))
                         {
-                            policy.effectFilter.SetAllow(def, false);
+                            policy.effectFilter.SetAllow(filterDef, false);
                         }
                     }
                 }
             }
+        }
+
+        private void EnsurePolicyCollections()
+        {
+            if (unlockedPolicies == null)
+            {
+                unlockedPolicies = new HashSet<Policy>();
+            }
+            else
+            {
+                unlockedPolicies.RemoveWhere(policy => policy == null);
+            }
+
+            if (defaultApparelPolicies.NullOrEmpty())
+            {
+                ResetApparelPolicies();
+            }
+            if (defaultFoodPolicies.NullOrEmpty())
+            {
+                ResetFoodPolicies();
+            }
+            if (defaultDrugPolicies.NullOrEmpty())
+            {
+                ResetDrugPolicies();
+            }
+            if (defaultReadingPolicies.NullOrEmpty())
+            {
+                ResetReadingPolicies();
+            }
+
+            RemoveNullPolicies(defaultApparelPolicies);
+            RemoveNullPolicies(defaultFoodPolicies);
+            RemoveNullPolicies(defaultDrugPolicies);
+            RemoveNullPolicies(defaultReadingPolicies);
+
+            // A collection containing only invalid entries is equivalent to a missing collection.
+            if (defaultApparelPolicies.NullOrEmpty())
+            {
+                ResetApparelPolicies();
+            }
+            if (defaultFoodPolicies.NullOrEmpty())
+            {
+                ResetFoodPolicies();
+            }
+            if (defaultDrugPolicies.NullOrEmpty())
+            {
+                ResetDrugPolicies();
+            }
+            if (defaultReadingPolicies.NullOrEmpty())
+            {
+                ResetReadingPolicies();
+            }
+        }
+
+        private static void RemoveNullPolicies<T>(List<T> policies) where T : Policy
+        {
+            policies?.RemoveAll(policy => policy == null);
+        }
+
+        private bool IsPolicyUnlocked(Policy policy)
+        {
+            return policy != null && unlockedPolicies != null && unlockedPolicies.Contains(policy);
         }
 
         protected override void ResetCategorySettings(bool forced)
@@ -210,23 +312,40 @@ namespace Defaults.Policies
         // Make sure all drug policy entries are for actual drugs
         private void ValidateDrugPolicies()
         {
-            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            if (Scribe.mode != LoadSaveMode.PostLoadInit || defaultDrugPolicies.NullOrEmpty())
             {
-                List<DrugPolicyEntry> entriesToRemove = new List<DrugPolicyEntry>();
-                foreach (DrugPolicy drugPolicy in defaultDrugPolicies)
+                return;
+            }
+
+            List<DrugPolicyEntry> entriesToRemove = new List<DrugPolicyEntry>();
+            foreach (DrugPolicy drugPolicy in defaultDrugPolicies)
+            {
+                if (drugPolicy == null)
                 {
-                    entriesToRemove.Clear();
-                    for (int i = 0; i < drugPolicy.Count; i++)
+                    continue;
+                }
+
+                entriesToRemove.Clear();
+                for (int i = 0; i < drugPolicy.Count; i++)
+                {
+                    DrugPolicyEntry entry = drugPolicy[i];
+                    if (entry == null || entry.drug == null || !entry.drug.IsDrug)
                     {
-                        DrugPolicyEntry entry = drugPolicy[i];
-                        if (!entry.drug.IsDrug)
-                        {
-                            entriesToRemove.Add(entry);
-                        }
+                        entriesToRemove.Add(entry);
                     }
+                }
+
+                if (entriesToRemove.Count == 0)
+                {
+                    continue;
+                }
+
+                List<DrugPolicyEntry> entries = typeof(DrugPolicy).Field("entriesInt").GetValue(drugPolicy) as List<DrugPolicyEntry>;
+                if (entries != null)
+                {
                     foreach (DrugPolicyEntry entry in entriesToRemove)
                     {
-                        (typeof(DrugPolicy).Field("entriesInt").GetValue(drugPolicy) as List<DrugPolicyEntry>).Remove(entry);
+                        entries.Remove(entry);
                     }
                 }
             }

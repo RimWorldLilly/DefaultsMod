@@ -1,3 +1,10 @@
+v1.10.235
+- [수정] 비동기 초기화 중 Policies의 defaultFoodPolicies가 null인 상태로 열거되며 발생하는 NullReferenceException 방지
+- [수정] 정책 목록·항목·필터 및 선택적 Def 참조의 null 검사 보강
+- [정리] RimWorld 1.5 및 1.6 코드·리소스 폴더 제거, 1.7만 유지
+- [문서] About에 원작 저장소·원작자·원작 크레딧·라이선스 미확인 상태를 한국어와 영어로 명시
+- [빌드/배포] 프로젝트·배포 스크립트·README·AI_WORK_GUIDE를 1.7 전용으로 동기화
+
 v1.10.233
 - [빌드/문서] 자동 DLL 커밋이 About PATCH와 CHANGELOG를 동일 커밋에서 갱신하도록 GitHub Actions 워크플로 수정
 - [버전] About PATCH를 기본 브랜치 누적 커밋 수 233에 맞춤

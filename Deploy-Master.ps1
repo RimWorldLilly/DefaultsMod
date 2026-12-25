@@ -1,30 +1,27 @@
-$path = "$env:RIMWORLD\Mods\$(($PSScriptRoot | gi).Name)"
+$ErrorActionPreference = "Stop"
+$modName = (Get-Item $PSScriptRoot).Name
+$target = Join-Path $env:RIMWORLD ("Mods\" + $modName)
 
-Copy-Item "$path\About\PublishedFileId.txt" "$PSScriptRoot\About"
-Remove-Item -Recurse "$path\*"
-mkdir $path
-@(
-	".",
-	"1.2",
-	"1.3",
-	"1.4",
-	"1.5",
-	"1.6",
-	"1.7"
-) | %{
-	$base = $_
-	@(
-		"About",
-		"Assemblies",
-		"Defs",
-		"Languages",
-		"Patches",
-		"Songs",
-		"Sounds",
-		"Source",
-		"Textures"
-	) | %{ Copy-Item -Recurse "$PSScriptRoot\$base\$_" "$path\$base\$_" }
-	Remove-Item -Recurse "$path\$base\Source\bin"
-	Remove-Item -Recurse "$path\$base\Source\obj"
-	Remove-Item "$path\$base\Source\packages.config"
+# Preserve the Workshop ID from the existing deployment before refreshing it.
+$existingId = Join-Path $target "About\PublishedFileId.txt"
+if (Test-Path $existingId) {
+    Copy-Item $existingId (Join-Path $PSScriptRoot "About\PublishedFileId.txt") -Force
 }
+
+if (Test-Path $target) {
+    Remove-Item $target -Recurse -Force
+}
+New-Item -ItemType Directory -Path $target -Force | Out-Null
+
+Copy-Item (Join-Path $PSScriptRoot "About") $target -Recurse -Force
+if (Test-Path (Join-Path $PSScriptRoot "Textures")) {
+    Copy-Item (Join-Path $PSScriptRoot "Textures") $target -Recurse -Force
+}
+Copy-Item (Join-Path $PSScriptRoot "1.7") $target -Recurse -Force
+
+# Exclude local build caches from the deployed mod.
+Get-ChildItem (Join-Path $target "1.7") -Directory -Recurse |
+    Where-Object { $_.Name -in @("bin", "obj") } |
+    ForEach-Object { Remove-Item $_.FullName -Recurse -Force }
+Get-ChildItem (Join-Path $target "1.7") -File -Recurse -Filter "packages.config" |
+    Remove-Item -Force
