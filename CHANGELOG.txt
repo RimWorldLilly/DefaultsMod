@@ -1,3 +1,6 @@
+v1.10.243
+- [문서] 낚시 최소 개체수 기준의 AI 작업 가이드를 한국어로 정리
+
 v1.10.242
 - [빌드] GitHub Actions에서 RimWorld 1.7 Release DLL을 생성하고 저장소에 반영
 
