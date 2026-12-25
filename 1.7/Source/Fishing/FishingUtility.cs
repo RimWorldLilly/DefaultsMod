@@ -27,8 +27,8 @@ namespace Defaults.Fishing
             zone.targetCount = options.DefaultFishTargetCount;
             zone.pauseWhenSatisfied = options.DefaultFishPause;
             zone.unpauseAtCount = options.DefaultFishUnpauseCount;
-            WaterBody waterBody = zone.Cells[0].GetWaterBody(zone.Map);
-            zone.targetPopulationPct = Mathf.Max(options.DefaultFishTargetPopulation, 10f / waterBody.MaxPopulation);
+            // Keep the configured threshold, including 0%, instead of forcing vanilla's 10-fish minimum.
+            zone.targetPopulationPct = Mathf.Clamp01(options.DefaultFishTargetPopulation);
             ITab_Fishing tab = zone.GetInspectTabs().First() as ITab_Fishing;
             typeof(ITab_Fishing).Field("repeatCountEditBuffer").SetValue(tab, zone.repeatCount.ToString());
             typeof(ITab_Fishing).Field("targetCountEditBuffer").SetValue(tab, zone.targetCount.ToString());

@@ -56,3 +56,8 @@ Settings category icons: Jerek Dain
 Mod icon: mouse_draws  
 Contributors: scarf005, a-certain-existence  
 License: No LICENSE/NOTICE file or explicit license declaration was found in the upstream repository or this repository. The license and redistribution permissions remain unconfirmed.
+
+
+### Setting the minimum fish population to 0%
+
+The default minimum fish population threshold supports 0–100%. With the repeat mode set to Do forever and the minimum population threshold set to 0%, fishing continues until the water body's fish population reaches zero. The mod no longer forces the vanilla 10-fish minimum when applying defaults, and the in-game Fishing tab slider can also be set to 0%.
