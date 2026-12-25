@@ -102,6 +102,7 @@ UnityEngine.CoreModule.dll을 별도로 추가하지 않는다. 게임 DLL은 Ri
 ## 7. 알려진 제한과 테스트
 
 - 이 저장소의 유일한 빌드·배포 타깃은 RimWorld 1.7이다. 1.5 및 1.6 폴더는 저장소에서 제거되었다.
+- 식물 유형 선택 기능의 구현은 `1.7/Source/Misc/PlantType/`에 있다. 구형 `1.7/Source/PlantType/PlantTypeUtility.cs`는 이전 설정 시스템의 `DefaultsSettings.DefaultPlantType`을 참조하는 중복 코드였으므로 제거했다. 동일 이름의 중복·구형 소스를 다시 추가하지 않는다.
 - 코드 정적 검토, CI 컴파일, 실제 게임 실행 및 UI 확인은 서로 다른 검증 단계다. 각 결과를 분리해 기록한다.
 - 읽기 정책 문제는 여러 모드가 등록한 ThingDef 중 thingClass가 null인 항목으로 재현될 수 있다.
 - 화면 검증 시 모든 카테고리 체크박스, 비활성 카테고리 재활성화, 재시작 안내, Policies 카테고리 비활성화 상태의 새 게임 생성을 확인한다.
