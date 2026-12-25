@@ -1,3 +1,6 @@
+v1.10.237
+- [빌드] GitHub Actions에서 RimWorld 1.7 Release DLL을 생성하고 저장소에 반영
+
 v1.10.236
 - [빌드 수정] 새 Settings 시스템과 중복되는 구형 PlantTypeUtility 소스를 제거해 1.7 Release 컴파일 오류 수정
 - [문서] 식물 유형 기능의 현재 구현 경로와 제거된 구형 소스 기록
