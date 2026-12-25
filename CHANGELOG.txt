@@ -1,3 +1,6 @@
+v1.10.240
+- [빌드] GitHub Actions에서 RimWorld 1.7 Release DLL을 생성하고 저장소에 반영
+
 v1.10.239
 - [빌드 수정] 낚시 탭 슬라이더 Harmony 패치의 경고 로그를 Verse.Log로 명시해 네임스페이스 충돌 해결
 
