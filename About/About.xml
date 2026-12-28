@@ -1,10 +1,10 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
 	<name>1trickPwnyta's Defaults</name>
 	<author>1trickPwnyta</author>
 	<packageId>defaults.1trickPwnyta</packageId>
 	<modIconPath>Lilly_64</modIconPath>
-	<modVersion>1.10.243</modVersion>
+	<modVersion>1.10.244</modVersion>
 	<supportedVersions>
 		<li>1.7</li>
 	</supportedVersions>
