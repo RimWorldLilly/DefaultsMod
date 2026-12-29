@@ -4,15 +4,56 @@
 	<author>1trickPwnyta</author>
 	<packageId>defaults.1trickPwnyta</packageId>
 	<modIconPath>Lilly_64</modIconPath>
-	<modVersion>1.10.244</modVersion>
+	<modVersion>1.10.245</modVersion>
 	<supportedVersions>
 		<li>1.7</li>
 	</supportedVersions>
 	<description><![CDATA[[한국어]
-RimWorld 식민지 시작과 게임 진행 중 반복해서 지정하는 일정, 정책, 의약품, 월드·스토리텔러 설정, 작업 우선순위 및 제작대 명령 등의 기본값을 저장하고 적용합니다.
+1trickPwnyta의 Defaults를 기반으로 한 RimWorld 1.7 비공식 유지보수판입니다.
+새 정착지를 시작할 때마다 반복하는 설정을 미리 저장하고, 새 정착민과 제작대 등 해당 대상이 생성될 때 기본값을 적용합니다.
+
+주요 기능
+- 스토리텔러, 난이도, 월드 및 팩션 생성 설정
+- 정착민 일정과 교대 일정, 기술과 열정에 따른 작업 우선순위
+- 의류, 식량, 약물, 독서 정책과 폰 유형별 자동 할당
+- 치료 약품, 운반 약품 및 수량, 퀘스트 보상 선호
+- 저장 구역과 선반, 허용 구역, 제작대 작업 계획 기본값
+- DLC별 아기 먹이기, 메크 작업 모드, 낚시 구역 설정
+- 설정 검색, 카테고리별 활성화, 설정 백업 및 복원
+
+이 유지보수판의 변경점
+- RimWorld 1.7 전용으로 정리하고 .NET 10 대상으로 빌드
+- 설정 카테고리 타일에 개별 사용 체크박스 추가. 변경 후 재시작 필요
+- 다른 모드의 ThingClass 누락 및 정책 데이터 초기화 중 발생하는 예외에 대한 방어 처리
+- 낚시 최소 개체수 기본값을 수역별 바닐라 최소 10마리 기준에 맞춰 보정
+- 한국어 카테고리 활성화 문구 추가. 나머지 원작 UI는 영어로 표시될 수 있음
+
+원작 기능을 기반으로 한 수정판이며 공식 업데이트가 아닙니다. 일부 기본값은 새 정착지 또는 새 대상 생성 시에만 적용됩니다.
 
 [English]
-Save and apply reusable defaults for RimWorld colony setup and gameplay, including schedules, policies, medicine, world and storyteller settings, work priorities, and workbench bills.
+Unofficial RimWorld 1.7 maintenance edition of 1trickPwnyta's Defaults.
+Save reusable defaults for colony setup and apply them to newly created pawns, workbenches, zones and other relevant targets.
+
+Features
+- Storyteller, difficulty, world and faction generation settings
+- Colonist schedules, alternating schedules and skill or passion-based work priorities
+- Apparel, food, drug and reading policies with automatic pawn-type assignments
+- Medicine and carry settings, quest reward preferences
+- Storage, allowed areas and workbench bill defaults
+- DLC-specific baby feeding, mech work modes and fishing zones
+- Searchable settings, category activation, backup and restore
+
+Changes in this edition
+- RimWorld 1.7-only project targeting .NET 10
+- Per-category enable checkboxes; restart required after changing activation
+- Defensive handling for missing ThingClass and policy initialization errors
+- Fishing population defaults respect the vanilla minimum of 10 fish per water body
+- Korean translations for the added category controls; inherited UI may remain in English
+
+This is not an official release. Some defaults apply only to new colonies or newly created targets.
+
+Compatibility
+Harmony required. DLC-specific settings require their respective DLC. Many defaults apply only when a new colony or target is created.
 
 More details:
 한국어: https://github.com/RimWorldLilly/DefaultsMod/blob/experimental/README.ko.md
@@ -21,29 +62,15 @@ English: https://github.com/RimWorldLilly/DefaultsMod/blob/experimental/README.e
 Source code:
 https://github.com/RimWorldLilly/DefaultsMod
 
-[원작 및 크레딧]
-원작자 및 원본 모드: 1trickPwnyta
-원본 저장소: https://github.com/1trickPwnyta/DefaultsMod
-원작 About: https://github.com/1trickPwnyta/DefaultsMod/blob/experimental/About/About.xml
-설정 카테고리 아이콘: Jerek Dain
-모드 아이콘: mouse_draws (https://twitter.com/mouse_draws)
-기여자: scarf005, a-certain-existence
-현재 유지보수 및 RimWorld 1.7 호환성 작업: RimWorldLilly
-
-[저작권 및 라이선스 상태]
-원작 저장소와 이 저장소에서 LICENSE/NOTICE 파일 또는 명시적인 라이선스 선언을 확인하지 못했습니다. 원작 About에도 라이선스 선언이나 별도의 저작권 문구가 없습니다. 따라서 원작 및 파생 작업의 라이선스와 재배포 권한은 미확인 상태입니다.
-
-[Original source and credits]
-Original author and mod: 1trickPwnyta
+Original author: 1trickPwnyta
 Original repository: https://github.com/1trickPwnyta/DefaultsMod
 Original About: https://github.com/1trickPwnyta/DefaultsMod/blob/experimental/About/About.xml
 Settings category icons: Jerek Dain
 Mod icon: mouse_draws (https://twitter.com/mouse_draws)
 Contributors: scarf005, a-certain-existence
-Current maintenance and RimWorld 1.7 compatibility work: RimWorldLilly
+Maintenance and 1.7 compatibility: RimWorldLilly
 
-[Copyright and license status]
-No LICENSE/NOTICE file or explicit license declaration was found in the upstream repository or this repository. The original About also contains no license declaration or separate copyright notice. The license status and redistribution permissions for the original and derivative work therefore remain unconfirmed.]]></description>
+License status: No explicit license declaration was found in the original or this repository. License and redistribution permissions remain unconfirmed.]]></description>
 	<url>https://github.com/RimWorldLilly/DefaultsMod</url>
 	<modDependencies>
 		<li>
