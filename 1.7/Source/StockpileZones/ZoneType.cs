@@ -31,7 +31,9 @@ namespace Defaults.StockpileZones
             }
 
             RemoveMissingDefs<ThingDef>(filterNode, "thingDefs");
-            RemoveMissingDefs<ThingDef>(filterNode, "exceptedThingDefs");
+            RemoveMissingDefs<ThingDef>(filterNode, "disallowedThingDefs");
+            RemoveMissingDefs<ThingCategoryDef>(filterNode, "categories");
+            RemoveMissingDefs<ThingCategoryDef>(filterNode, "disallowedCategories");
             RemoveMissingDefs<SpecialThingFilterDef>(filterNode, "specialFiltersToAllow");
             RemoveMissingDefs<SpecialThingFilterDef>(filterNode, "specialFiltersToDisallow");
         }
