@@ -80,8 +80,8 @@ DefaultsModInitializer의 초기화 순서는 중요하다.
 
 ### 저장 구역 ThingFilter의 누락 Def 처리
 
-- `ZoneType.ExposeData`는 저장된 필터를 복원하기 전에 XML의 `thingDefs`, `disallowedThingDefs`, `categories`, `disallowedCategories`, `specialFiltersToAllow`, `specialFiltersToDisallow` 목록을 검사한다.
-- 각 목록을 해당 Def 형식(`ThingDef`, `ThingCategoryDef`, `SpecialThingFilterDef`)의 DefDatabase와 대조해 현재 존재하지 않는 항목만 제거한다.
+- `ZoneType.ExposeData`는 저장된 필터를 복원하기 전에 현재 ZoneType XML 노드 전체를 재귀 탐색한다. 필터 목록이 직접 자식이 아닌 중첩 노드에 놓인 경우에도 처리한다.
+- `thingDefs`와 `disallowedThingDefs`는 `ThingDef`, `categories`와 `disallowedCategories`는 `ThingCategoryDef`, `specialFiltersToAllow`와 `specialFiltersToDisallow`는 `SpecialThingFilterDef`의 DefDatabase와 대조해 존재하지 않는 항목만 제거한다.
 - `exceptedThingDefs`는 ThingFilter 저장 키가 아니므로 사용하지 않는다. 특정 모드나 DefName에 종속된 예외 처리를 추가하지 않고, 유효한 허용·제외 설정은 그대로 복원한다.
 
 ## 5. 1.7 빌드 설정

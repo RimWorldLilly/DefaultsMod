@@ -4,7 +4,7 @@
 	<author>1trickPwnyta</author>
 	<packageId>defaults.1trickPwnyta</packageId>
 	<modIconPath>Lilly_64</modIconPath>
-	<modVersion>1.10.252</modVersion>
+	<modVersion>1.10.253</modVersion>
 	<supportedVersions>
 		<li>1.7</li>
 	</supportedVersions>
@@ -26,6 +26,7 @@
 - 설정 카테고리 타일에 개별 사용 체크박스 추가. 변경 후 재시작 필요
 - 다른 모드의 ThingClass 누락 및 정책 데이터 초기화 중 발생하는 예외에 대한 방어 처리
 - 낚시 최소 개체수 기본값을 수역별 바닐라 최소 10마리 기준에 맞춰 보정
+- 저장 구역 필터에 남은 누락 Def 참조를 XML 중첩 구조와 관계없이 로딩 전에 제거
 - 한국어 카테고리 활성화 문구 추가. 나머지 원작 UI는 영어로 표시될 수 있음
 
 원작 기능을 기반으로 한 수정판이며 공식 업데이트가 아닙니다. 일부 기본값은 새 정착지 또는 새 대상 생성 시에만 적용됩니다.
@@ -48,6 +49,7 @@ Changes in this edition
 - Per-category enable checkboxes; restart required after changing activation
 - Defensive handling for missing ThingClass and policy initialization errors
 - Fishing population defaults respect the vanilla minimum of 10 fish per water body
+- Missing Def references in saved storage filters are removed before loading, regardless of XML nesting
 - Korean translations for the added category controls; inherited UI may remain in English
 
 This is not an official release. Some defaults apply only to new colonies or newly created targets.

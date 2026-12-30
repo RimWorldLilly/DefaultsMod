@@ -23,29 +23,39 @@ namespace Defaults.StockpileZones
         private QualityRange compatibility_allowedQualityLevels;
         private List<SpecialThingFilterDef> compatibility_disallowedSpecialFilters;
 
-        private static void RemoveMissingThingFilterDefs(XmlNode filterNode)
+        // Scan the complete ZoneType XML node because ThingFilter data can be nested
+        // differently by older settings versions and derived storage-zone types.
+        private static void RemoveMissingThingFilterDefs(XmlNode node)
         {
-            if (filterNode == null)
+            if (node == null)
             {
                 return;
             }
 
-            RemoveMissingDefs<ThingDef>(filterNode, "thingDefs");
-            RemoveMissingDefs<ThingDef>(filterNode, "disallowedThingDefs");
-            RemoveMissingDefs<ThingCategoryDef>(filterNode, "categories");
-            RemoveMissingDefs<ThingCategoryDef>(filterNode, "disallowedCategories");
-            RemoveMissingDefs<SpecialThingFilterDef>(filterNode, "specialFiltersToAllow");
-            RemoveMissingDefs<SpecialThingFilterDef>(filterNode, "specialFiltersToDisallow");
+            switch (node.Name)
+            {
+                case "thingDefs":
+                case "disallowedThingDefs":
+                    RemoveMissingDefs<ThingDef>(node);
+                    break;
+                case "categories":
+                case "disallowedCategories":
+                    RemoveMissingDefs<ThingCategoryDef>(node);
+                    break;
+                case "specialFiltersToAllow":
+                case "specialFiltersToDisallow":
+                    RemoveMissingDefs<SpecialThingFilterDef>(node);
+                    break;
+            }
+
+            for (int i = node.ChildNodes.Count - 1; i >= 0; i--)
+            {
+                RemoveMissingThingFilterDefs(node.ChildNodes[i]);
+            }
         }
 
-        private static void RemoveMissingDefs<TDef>(XmlNode filterNode, string fieldName) where TDef : Def, new()
+        private static void RemoveMissingDefs<TDef>(XmlNode listNode) where TDef : Def, new()
         {
-            XmlNode listNode = filterNode[fieldName];
-            if (listNode == null)
-            {
-                return;
-            }
-
             for (int i = listNode.ChildNodes.Count - 1; i >= 0; i--)
             {
                 XmlNode itemNode = listNode.ChildNodes[i];
@@ -175,7 +185,7 @@ namespace Defaults.StockpileZones
             Scribe_Values.Look(ref preset, "Preset");
             if (Scribe.mode == LoadSaveMode.LoadingVars && Scribe.loader != null && Scribe.loader.curXmlParent != null)
             {
-                RemoveMissingThingFilterDefs(Scribe.loader.curXmlParent["filter"]);
+                RemoveMissingThingFilterDefs(Scribe.loader.curXmlParent);
             }
             Scribe_Deep.Look(ref filter, "filter");
             if (Scribe.mode == LoadSaveMode.LoadingVars && filter == null)
