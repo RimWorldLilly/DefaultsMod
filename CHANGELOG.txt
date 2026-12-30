@@ -1,3 +1,6 @@
+v1.10.252
+- [빌드] GitHub Actions에서 RimWorld 1.7 Release DLL을 생성하고 저장소에 반영
+
 v1.10.251
 - [호환성] 저장 구역 ThingFilter의 실제 Def 목록 키(disallowedThingDefs 및 카테고리 목록 포함)에서 누락 Def를 제거해 설정 로딩 오류 방지
 
