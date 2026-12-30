@@ -25,7 +25,7 @@ namespace Defaults.StockpileZones
 
         // Scan the complete ZoneType XML node because ThingFilter data can be nested
         // differently by older settings versions and derived storage-zone types.
-        private static void RemoveMissingThingFilterDefs(XmlNode node)
+        internal static void RemoveMissingThingFilterDefs(XmlNode node)
         {
             if (node == null)
             {

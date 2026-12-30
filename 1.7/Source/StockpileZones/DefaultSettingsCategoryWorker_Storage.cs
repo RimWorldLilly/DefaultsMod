@@ -155,6 +155,13 @@ namespace Defaults.StockpileZones
 
         protected override void ExposeCategorySettings()
         {
+            // Sanitize the whole storage-settings XML before either collection starts deserializing.
+            // This covers both custom stockpile zones and building storage settings.
+            if (Scribe.mode == LoadSaveMode.LoadingVars && Scribe.loader != null && Scribe.loader.curXmlParent != null)
+            {
+                ZoneType.RemoveMissingThingFilterDefs(Scribe.loader.curXmlParent);
+            }
+
             Scribe_Collections.Look(ref defaultStockpileZones, Settings.STOCKPILE_ZONES, LookMode.Deep);
             Scribe_Collections_Silent.LookKeysDef(ref defaultBuildingStorageSettings, Settings.BUILDING_STORAGE, LookMode.Deep);
             BackwardCompatibilityUtility.MigrateDefaultShelfSettings(ref defaultBuildingStorageSettings);
