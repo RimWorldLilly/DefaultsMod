@@ -3,6 +3,7 @@ using Defaults.StockpileZones.Shelves;
 using RimWorld;
 using System;
 using System.Collections.Generic;
+using System.Xml;
 using UnityEngine;
 using Verse;
 
@@ -21,6 +22,43 @@ namespace Defaults.StockpileZones
         private FloatRange compatibility_allowedHitPointsPercents;
         private QualityRange compatibility_allowedQualityLevels;
         private List<SpecialThingFilterDef> compatibility_disallowedSpecialFilters;
+
+        private static void RemoveMissingThingFilterDefs(XmlNode filterNode)
+        {
+            if (filterNode == null)
+            {
+                return;
+            }
+
+            RemoveMissingDefs<ThingDef>(filterNode, "thingDefs");
+            RemoveMissingDefs<ThingDef>(filterNode, "exceptedThingDefs");
+            RemoveMissingDefs<SpecialThingFilterDef>(filterNode, "specialFiltersToAllow");
+            RemoveMissingDefs<SpecialThingFilterDef>(filterNode, "specialFiltersToDisallow");
+        }
+
+        private static void RemoveMissingDefs<TDef>(XmlNode filterNode, string fieldName) where TDef : Def, new()
+        {
+            XmlNode listNode = filterNode[fieldName];
+            if (listNode == null)
+            {
+                return;
+            }
+
+            for (int i = listNode.ChildNodes.Count - 1; i >= 0; i--)
+            {
+                XmlNode itemNode = listNode.ChildNodes[i];
+                if (itemNode.NodeType != XmlNodeType.Element || itemNode.Name != "li")
+                {
+                    continue;
+                }
+
+                string defName = itemNode.InnerText?.Trim();
+                if (string.IsNullOrEmpty(defName) || DefDatabase<TDef>.GetNamedSilentFail(defName) == null)
+                {
+                    listNode.RemoveChild(itemNode);
+                }
+            }
+        }
 
         public static ZoneType MakeBuiltInStockpileZone()
         {
@@ -133,6 +171,10 @@ namespace Defaults.StockpileZones
             Scribe_Values.Look(ref name, "Name");
             Scribe_Values.Look(ref priority, "Priority");
             Scribe_Values.Look(ref preset, "Preset");
+            if (Scribe.mode == LoadSaveMode.LoadingVars && Scribe.loader != null && Scribe.loader.curXmlParent != null)
+            {
+                RemoveMissingThingFilterDefs(Scribe.loader.curXmlParent["filter"]);
+            }
             Scribe_Deep.Look(ref filter, "filter");
             if (Scribe.mode == LoadSaveMode.LoadingVars && filter == null)
             {

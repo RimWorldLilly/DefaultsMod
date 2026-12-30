@@ -78,6 +78,12 @@ DefaultsModInitializer의 초기화 순서는 중요하다.
 - ValidateDrugPolicies는 PostLoadInit이 아니거나 정책 목록이 없을 때 즉시 반환하고, null 정책·항목·약물 참조를 건너뛴다.
 - ReadingPolicyDatabaseSafety Harmony 패치 선등록과 Lazy 독서 정책 DB 초기화는 그대로 유지한다.
 
+### 저장 구역 ThingFilter의 누락 Def 처리
+
+- `ZoneType.ExposeData`는 저장된 필터를 복원하기 전에 XML의 `thingDefs`, `exceptedThingDefs`, `specialFiltersToAllow`, `specialFiltersToDisallow` 목록을 검사한다.
+- 현재 DefDatabase에 존재하지 않는 DefName 항목만 제거하고, 나머지 유효한 필터 허용·제외 설정은 그대로 복원한다.
+- 특정 모드나 DefName에 종속된 예외 처리를 추가하지 않는다. 모드 활성화 구성이 바뀌어도 저장된 창고 필터 전체가 초기화되지 않도록 유지한다.
+
 ## 5. 1.7 빌드 설정
 
 1.7/Source/Source.csproj는 SDK 스타일 프로젝트이며 net10.0을 대상으로 한다. 소스 파일은 SDK 기본 C# 파일 탐색으로 포함한다.
