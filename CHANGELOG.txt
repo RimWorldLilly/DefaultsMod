@@ -1,3 +1,6 @@
+v1.10.256
+- [빌드] GitHub Actions에서 RimWorld 1.7 Release DLL을 생성하고 저장소에 반영
+
 v1.10.255
 - [호환성] 저장 구역 카테고리 XML을 컬렉션 역직렬화 전에 정리해 누락 Def가 ThingFilter 로딩에 전달되지 않도록 보강
 
