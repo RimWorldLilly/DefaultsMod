@@ -43,7 +43,8 @@ namespace Defaults.UI
 
         protected override void LateWindowOnGUI(Rect inRect)
         {
-            if (UIUtility.TopWindow != this)
+            Window topWindow = UIUtility.TopWindow;
+            if (topWindow is Dialog_Common && topWindow != this)
             {
                 Widgets.DrawRectFast(inRect.ExpandedBy(Margin), Color.black.WithAlpha(0.5f));
             }

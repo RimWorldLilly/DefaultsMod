@@ -28,6 +28,9 @@
 | 1.7/Source/Policies/ReadingPolicies/Patch_ReadingPolicyDatabase.cs | 독서 정책 데이터베이스 초기 생성 보호 및 기본 정책 복사 | ReadingPolicyDatabaseSafety 카테고리로 항상 먼저 패치한다. |
 | 1.7/Source/Workers/DefaultSettingsCategoryWorker.cs | 설정 카테고리 카드 및 worker 공통 동작 | DoButton의 우측 상단 체크박스는 카테고리 활성 상태를 바꾼다. |
 | 1.7/Source/UI/Dialog_MainSettings.cs | 메인 설정 화면, 검색, 카테고리 표시, 재시작 안내 | 활성 카테고리 변경 시 재시작 안내를 유지한다. |
+| 1.7/Source/UI/Dialog_Common.cs | Defaults 공통 대화상자 | Defaults 대화상자끼리 겹칠 때만 뒤쪽 Defaults 창을 어둡게 한다. 바닐라 게임 메뉴 때문에 모드 설정창이 추가로 어두워지지 않게 한다. |
+| 1.7/Source/Fishing/FishingUtility.cs | 낚시 구역 기본값 적용 | 최소 개체수 비율은 0%를 포함해 설정값 그대로 적용한다. |
+| 1.7/Source/Fishing/Patch_ITab_Fishing.cs | Odyssey 낚시 탭 슬라이더 하한 | 수역별 10마리 하한 계산에 쓰이는 10f만 0f로 변경한다. 다른 UI 간격 상수는 변경하지 않는다. |
 | 1.7/Defs/ | 설정 카테고리와 개별 설정 Def | workerClass/defName과 실제 C# 형식이 일치해야 한다. |
 | 1.7/Languages/ | 게임 내 번역 | Korean은 현재 추가한 체크박스 키만 부분 번역한다. |
 | Build.bat | 1.7 로컬 Release 빌드 | 실제 프로젝트 경로는 1.7/Source/Source.csproj다. |
@@ -124,8 +127,13 @@ UnityEngine.CoreModule.dll을 별도로 추가하지 않는다. 게임 DLL은 Ri
 
 ### 낚시 구역 최소 개체수 기준
 
-- `FishingZoneOptions.DefaultFishTargetPopulation`은 0~1 비율로 저장한다.
-- `FishingUtility.SetDefaultFishingZoneSettings`에서 수역의 바닐라 최소 개체수 비율 `10f / waterBody.MaxPopulation`을 계산하고, 설정 비율과 비교해 더 큰 값을 적용한다. 최종 값은 0~1로 제한하며, 셀 없음·WaterBody 없음·MaxPopulation이 0 이하인 경우를 보호한다.
-- 따라서 설정값 0%는 물고기 0마리까지 낚시한다는 뜻이 아니라, 바닐라 최소 기준인 10마리를 유지한다는 뜻이다.
-- `ITab_Fishing.FillTab`은 transpiler로 수정하지 않는다. 게임 내 낚시 탭 슬라이더의 바닐라 최소 10마리 하한을 유지한다.
-- 수역 최대 개체수가 10마리보다 적으면 실제 적용 비율은 100%로 제한된다.
+- `FishingZoneOptions.DefaultFishTargetPopulation`은 0~1 비율로 저장하며 0은 유효한 설정값이다.
+- `FishingUtility.SetDefaultFishingZoneSettings`는 수역별 10마리 하한을 추가하지 않고 `Mathf.Clamp01(options.DefaultFishTargetPopulation)`로 설정값을 적용한다. 따라서 0%는 실제 0%다.
+- `Patch_ITab_Fishing`은 Odyssey의 `ITab_Fishing.FillTab`에서 `10f / waterBody.MaxPopulation` 계산에 사용되는 10f 상수 하나만 0f로 바꿔 낚시 탭 슬라이더도 0%까지 허용한다. 다른 10f 레이아웃 간격 상수는 변경하지 않는다.
+- transpiler가 대상 상수를 정확히 하나 찾지 못하면 원본 코드를 유지하고 경고를 기록한다. RimWorld/Odyssey 업데이트 후 이 경고가 발생하면 실제 IL을 확인한 뒤 패턴을 갱신한다.
+- 반복 모드가 DoForever이고 최소 개체수 비율이 0%이면 개체수 하한으로 낚시를 중단하지 않으며, 해당 수역의 물고기 개체수가 0이 될 때까지 계속할 수 있다. 낚시 금지, 얼음, 유효 셀 등 그 밖의 바닐라 조건은 그대로 적용된다.
+
+### Defaults 설정창 중첩 표시
+
+- `Dialog_Common.LateWindowOnGUI`는 다른 `Dialog_Common`이 위에 쌓인 경우에만 뒤쪽 Defaults 창을 어둡게 한다.
+- 바닐라 게임 메뉴나 다른 모드의 창이 최상단이라는 이유만으로 Defaults 설정창 전체에 추가 검은 오버레이를 그리지 않는다.

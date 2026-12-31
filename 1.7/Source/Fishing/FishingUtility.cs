@@ -28,18 +28,8 @@ namespace Defaults.Fishing
             zone.pauseWhenSatisfied = options.DefaultFishPause;
             zone.unpauseAtCount = options.DefaultFishUnpauseCount;
 
-            // A configured 0% means use vanilla's minimum of 10 fish, not fish down to zero.
-            float minimumPopulationPct = 0f;
-            if (zone.Cells.Count > 0)
-            {
-                WaterBody waterBody = zone.Cells[0].GetWaterBody(zone.Map);
-                if (waterBody != null && waterBody.MaxPopulation > 0f)
-                {
-                    minimumPopulationPct = 10f / waterBody.MaxPopulation;
-                }
-            }
-
-            zone.targetPopulationPct = Mathf.Clamp01(Mathf.Max(options.DefaultFishTargetPopulation, minimumPopulationPct));
+            // Preserve the configured threshold, including 0%; do not reapply vanilla's 10-fish floor.
+            zone.targetPopulationPct = Mathf.Clamp01(options.DefaultFishTargetPopulation);
 
             ITab_Fishing tab = zone.GetInspectTabs().First() as ITab_Fishing;
             typeof(ITab_Fishing).Field("repeatCountEditBuffer").SetValue(tab, zone.repeatCount.ToString());
