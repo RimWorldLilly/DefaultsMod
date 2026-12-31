@@ -4,7 +4,7 @@
 	<author>1trickPwnyta</author>
 	<packageId>defaults.1trickPwnyta</packageId>
 	<modIconPath>Lilly_64</modIconPath>
-	<modVersion>1.10.258</modVersion>
+	<modVersion>1.10.259</modVersion>
 	<supportedVersions>
 		<li>1.7</li>
 	</supportedVersions>
@@ -25,7 +25,7 @@
 - RimWorld 1.7 전용으로 정리하고 .NET 10 대상으로 빌드
 - 설정 카테고리 타일에 개별 사용 체크박스 추가. 변경 후 재시작 필요
 - 다른 모드의 ThingClass 누락 및 정책 데이터 초기화 중 발생하는 예외에 대한 방어 처리
-- 낚시 최소 개체수 0%를 실제 0%로 적용하고 Odyssey 낚시 탭 슬라이더도 0%까지 허용
+- 낚시 최소 개체수 0%를 실제 0%로 적용하고 Odyssey 낚시 탭 슬라이더와 최소 개체수 0~100% 숫자 입력칸 제공
 - 저장 구역 필터에 남은 누락 Def 참조를 컬렉션 역직렬화 전에 제거하고 중첩 XML도 재귀 검사
 - 한국어 카테고리 활성화 문구 추가. 나머지 원작 UI는 영어로 표시될 수 있음
 
@@ -48,7 +48,7 @@ Changes in this edition
 - RimWorld 1.7-only project targeting .NET 10
 - Per-category enable checkboxes; restart required after changing activation
 - Defensive handling for missing ThingClass and policy initialization errors
-- Fishing population defaults preserve the configured percentage, including 0%, and the Odyssey Fishing tab slider allows 0%
+- Fishing population defaults preserve the configured percentage, including 0%, and the Odyssey Fishing tab slider and 0–100% numeric input support 0%
 - Missing Def references in saved storage filters are removed before collection deserialization, including nested XML entries
 - Korean translations for the added category controls; inherited UI may remain in English
 

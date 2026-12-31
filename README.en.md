@@ -60,6 +60,6 @@ License: No LICENSE/NOTICE file or explicit license declaration was found in the
 
 ### Minimum fish population setting
 
-The minimum-population percentage is applied from 0–100%, and 0% is a valid value. A configured 0% is no longer raised to the water body's 10-fish minimum. The Odyssey Fishing tab slider can also be set to 0%. With the repeat mode set to Do forever, a 0% threshold does not stop fishing based on population, allowing fishing to continue until the water body's fish population reaches zero. Other vanilla conditions, such as forbidden cells, ice, and valid fishing cells, still apply.
+The minimum-population percentage is applied from 0–100%, and 0% is a valid value. A configured 0% is no longer raised to the water body's 10-fish minimum. The Odyssey Fishing tab slider can also be set to 0%. The Defaults settings window also provides a numeric field beside the slider for direct 0–100% entry. With the repeat mode set to Do forever, a 0% threshold does not stop fishing based on population, allowing fishing to continue until the water body's fish population reaches zero. Other vanilla conditions, such as forbidden cells, ice, and valid fishing cells, still apply.
 
 Defaults settings windows are dimmed only when another Defaults dialog is stacked above them. Opening a vanilla game menu no longer adds an extra dark overlay to the settings window.
